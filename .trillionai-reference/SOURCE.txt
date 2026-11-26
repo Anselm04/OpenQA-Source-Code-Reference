@@ -1,0 +1,5 @@
+Upstream: https://github.com/os-autoinst/openQA
+Revision: 57f4021c38966da81dcaff85c4030b5241f56f14
+Copied files: 1668
+Excluded files: 753
+Upstream automation and symlinks or unsupported entries excluded; original GPL and third-party licences retained. Reference snapshot, not a runnable distribution. Commercial integration requires licence review.

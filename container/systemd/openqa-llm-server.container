@@ -1,0 +1,19 @@
+[Unit]
+Description=Llama Cpp Server for openQA
+After=network-online.target
+
+[Container]
+Image=ghcr.io/ggml-org/llama.cpp:server
+ContainerName=openqa-llm-server
+Volume=/opt/llm/models:/models
+PublishPort=8080:8080
+Exec=-hf unsloth/gemma-4-26B-A4B-it-GGUF:UD-Q4_K_M --no-mmproj --temp 1.0 --top-p 0.95 --top-k 64 --ctx-size 65536 --cache-ram 65536 -ctk q8_0 -ctv q8_0 -fa on
+Environment=HF_HOME=/models
+Environment=LLAMA_CACHE=/models
+
+[Service]
+Restart=always
+TimeoutStartSec=900
+
+[Install]
+WantedBy=multi-user.target
